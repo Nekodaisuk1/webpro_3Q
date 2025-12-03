@@ -1,0 +1,145 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>収支管理アプリ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Wallie - 収支管理</h1>
+      <div id="auth-area">
+        <div id="user-info" style="display:flex;align-items:center;gap:10px">
+          <span id="user-email" style="color:rgba(255,255,255,0.9);font-size:14px"></span>
+        </div>
+        <div>
+          <button id="show-login" class="secondary">ログイン / 登録</button>
+          <button id="logout" style="display:none" class="secondary">ログアウト</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="summary" style="margin:14px">
+        <div class="summary-box summary-income">
+          <h4>総収入</h4>
+          <div class="value" id="total-income">0 円</div>
+        </div>
+        <div class="summary-box summary-expense">
+          <h4>総支出</h4>
+          <div class="value" id="total-expense">0 円</div>
+        </div>
+        <div class="summary-box summary-balance">
+          <h4>残高</h4>
+          <div class="value" id="balance">0 円</div>
+        </div>
+      </section>
+
+      <section id="controls" class="card">
+        <div class="filters">
+          <label>区分:
+            <select id="type-filter">
+              <option value="All">すべて</option>
+              <option value="Income">収入のみ</option>
+              <option value="Expense">支出のみ</option>
+            </select>
+          </label>
+          <label>開始日: <input type="date" id="start-date"></label>
+          <label>終了日: <input type="date" id="end-date"></label>
+          <button id="apply-filters">適用</button>
+        </div>
+        <div class="new-item card">
+          <h3 style="margin:0 0 8px 0">新しい収支を追加</h3>
+          <div class="form-row" style="display:flex;gap:8px;flex-wrap:wrap">
+            <div style="flex:1;min-width:120px">
+              <label class="form-label">項目名</label>
+              <input id="event" placeholder="例: おやつ代" />
+            </div>
+            <div style="width:140px">
+              <label class="form-label">金額</label>
+              <input id="amount" type="number" placeholder="¥0" />
+            </div>
+            <div style="width:120px">
+              <label class="form-label">区分</label>
+              <select id="type">
+                <option value="Income">収入</option>
+                <option value="Expense">支出</option>
+              </select>
+            </div>
+            <div style="width:180px">
+              <label class="form-label">日付</label>
+              <input id="new-date" type="date" />
+            </div>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input id="memo" placeholder="メモ（任意）" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef0" />
+            <button id="create-item">追加</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="list" class="card">
+        <h2>収支一覧</h2>
+        <ul id="items"></ul>
+      </section>
+
+      <section id="detail" class="card" style="display:none">
+        <h2>詳細</h2>
+        <div id="detail-content"></div>
+        <button id="close-detail">閉じる</button>
+      </section>
+
+      <!-- Edit modal -->
+      <div id="edit-modal" class="modal" style="display:none">
+        <div class="modal-content">
+          <h2>収支を編集</h2>
+          <div class="form-group">
+            <label>項目名</label>
+            <input id="edit-event" type="text" />
+          </div>
+          <div class="form-group">
+            <label>金額</label>
+            <input id="edit-amount" type="number" />
+          </div>
+          <div class="form-group">
+            <label>区分</label>
+            <select id="edit-type">
+              <option value="Income">収入</option>
+              <option value="Expense">支出</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>メモ</label>
+            <input id="edit-memo" type="text" />
+          </div>
+          <div class="modal-actions" style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+            <button id="edit-cancel" class="secondary">キャンセル</button>
+            <button id="edit-save">保存</button>
+          </div>
+          <div id="edit-error" class="error"></div>
+        </div>
+      </div>
+    </main>
+
+    <div id="modal" class="modal" style="display:none">
+      <div class="modal-content">
+        <h2>ログイン / 新規登録</h2>
+        <input id="email" placeholder="email">
+        <input id="password" type="password" placeholder="password">
+        <div class="modal-actions">
+          <button id="login-btn">ログイン</button>
+          <button id="register-btn">登録</button>
+          <button id="close-modal">閉じる</button>
+        </div>
+        <div id="auth-error" class="error"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
