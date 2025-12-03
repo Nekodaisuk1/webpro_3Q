@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>収支管理アプリ</title>
+  <title>Ledgerly - 収支管理アプリ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 <body>
   <div id="app">
     <header>
-      <h1>Wallie - 収支管理</h1>
+      <h1>Ledgerly</h1>
       <div id="auth-area">
         <div id="user-info" style="display:flex;align-items:center;gap:10px">
           <span id="user-email" style="color:rgba(255,255,255,0.9);font-size:14px"></span>
@@ -88,10 +88,13 @@
         <ul id="items"></ul>
       </section>
 
-      <section id="detail" class="card" style="display:none">
-        <h2>詳細</h2>
-        <div id="detail-content"></div>
-        <button id="close-detail">閉じる</button>
+      <!-- Detail view (shows when ?id=XXX in URL) -->
+      <section id="detail-view" class="card" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <h2>収支詳細</h2>
+          <button id="back-to-list" class="secondary">← 一覧に戻る</button>
+        </div>
+        <div id="detail-content" style="line-height:1.8"></div>
       </section>
 
       <!-- Edit modal -->

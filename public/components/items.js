@@ -36,11 +36,8 @@ export function initItems({ api, getToken, onItemsChanged }){
 
   async function onView(e){
     const id = e.target.dataset.id;
-    const res = await fetch(`/api/items/${id}`, { headers: getToken() ? { 'Authorization': `Bearer ${getToken()}` } : {} });
-    if (!res.ok) return alert('取得失敗');
-    const it = await res.json();
-    document.querySelector('#detail-content').innerHTML = `<p><strong>${it.event}</strong></p><p>金額: ${it.amount}</p><p>区分: ${it.type}</p><p>日付: ${new Date(it.created_at).toLocaleString()}</p><p>メモ: ${it.memo||''}</p>`;
-    document.querySelector('#detail').style.display='block';
+    // Navigate to detail page with URL parameter
+    window.location.href = `?id=${id}`;
   }
 
   // edit via modal
